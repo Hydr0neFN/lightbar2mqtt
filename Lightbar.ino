@@ -11,6 +11,7 @@
 #include "sensors.h"
 #include "ble_presence.h"
 #include "csi_presence.h"
+#include "fan_control.h"
 #include "time.h"
 
 #ifdef OTA_PASSWORD
@@ -100,6 +101,7 @@ void setup()
   Serial.begin(115200);
   esp_task_wdt_init(LOOP_WDT_S, true);
   esp_task_wdt_add(NULL);
+  fancontrol::begin(); // before WiFi: fans stay at full speed until a command arrives
   Serial.println("##########################################");
   Serial.println("# LIGHTBAR2MQTT            (Version " + constants::VERSION + ") #");
   Serial.println("# https://github.com/ebinf/lightbar2mqtt #");
@@ -218,6 +220,10 @@ void loop()
   sensors.loop();
   blepresence::loop();
   csipresence::loop();
+
+  String fanState;
+  if (fancontrol::poll(fanState))
+    mqtt.publish((mqtt.getCombinedRootTopic() + "/fan/state").c_str(), fanState.c_str(), false);
 }
 
 void printLocalTime()

@@ -4,6 +4,7 @@
 #include "mqtt.h"
 #include "ble_presence.h"
 #include "csi_presence.h"
+#include "fan_control.h"
 
 MQTT::MQTT(WiFiClient *wifiClient, const char *mqttServer, int mqttPort, const char *mqttUser, const char *mqttPassword, const char *mqttRootTopic, bool homeAssistantAutoDiscovery, const char *homeAssistantAutoDiscoveryPrefix)
 {
@@ -54,6 +55,11 @@ void MQTT::onMessage(char *topic, byte *payload, unsigned int length)
         return;
     if (blepresence::onMessage(topic, payload, length))
         return;
+    if (!strcmp(topic, (this->getCombinedRootTopic() + "/fan/set").c_str()))
+    {
+        fancontrol::handleCommand(payload, length); // every few seconds: not logged
+        return;
+    }
 
     Serial.print("[MQTT] New Message (");
     Serial.print(topic);
@@ -187,6 +193,7 @@ void MQTT::setup()
     this->client->subscribe(String(this->getCombinedRootTopic() + "/+/command").c_str());
     this->client->subscribe(String(this->getCombinedRootTopic() + "/+/pair").c_str());
     this->client->subscribe(String(this->getCombinedRootTopic() + "/+/toggle_internal").c_str());
+    this->client->subscribe(String(this->getCombinedRootTopic() + "/fan/set").c_str());
     {
         static PubSubClient *subClient;
         subClient = this->client;

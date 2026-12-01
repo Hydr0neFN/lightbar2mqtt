@@ -1,0 +1,16 @@
+[Unit]
+Description=FW13 external fan control (lightbar ESP32-C3 over MQTT)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=ruanyouyi
+EnvironmentFile=/etc/lightbar-fans.env
+ExecStart=/home/ruanyouyi/fanctl/venv/bin/python /home/ruanyouyi/fanctl/fanctl.py run
+RuntimeDirectory=fanctl
+RuntimeDirectoryMode=0755
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
