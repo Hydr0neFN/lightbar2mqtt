@@ -8,7 +8,7 @@
 
 // lightbar2mqtt configuration — Xiaomi Mi Computer Monitor Light Bar (MJGJD01YL)
 // Host: ESP32-C3 Pro Mini (silkscreen ESP32-C3_MINI_V1)
-// Written 2026-09-04. Target: nl-pi Home Assistant, Groningen NL.
+// Written 2026-09-04. Target: a Home Assistant host with Mosquitto.
 //
 // MODE B — DECOUPLED. LIGHTBARS[] below carries a serial that is deliberately
 // NOT the original remote's. Once the light bar is paired to it, the physical
@@ -73,13 +73,12 @@ constexpr SerialWithName REMOTES[] = {
 #define WIFI_PASSWORD "<Your WiFi password>"
 
 /* -- MQTT ---------------------------------------------------------------- */
-// nl-pi. Mosquitto 2.1.2, anonymous access is refused (verified), so the
-// dedicated `lightbar` account below is required. Home Assistant connects to
+// Mosquitto 2.1.2 with anonymous access refused, so a dedicated broker account
+// is required. Home Assistant connects to
 // the same broker with its own separate `homeassistant` account.
-// Credentials also live at /root/mqtt-credentials.env on nl-pi, mode 600.
 #define MQTT_SERVER   "<Your MQTT broker IP>"
 #define MQTT_PORT     1883
-#define MQTT_USER     "lightbar"
+#define MQTT_USER     "<Your MQTT user>"
 #define MQTT_PASSWORD "<Your MQTT password>"
 
 #define MQTT_ROOT_TOPIC "lightbar2mqtt"
