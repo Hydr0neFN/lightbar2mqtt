@@ -4,16 +4,16 @@
 
 `platformio.ini` 為本分支新增——上游原本只提供一個沒有任何建置設定、也沒有
 發行版二進位檔的 Arduino IDE 專案。`src_dir = .` 讓原始碼維持在儲存庫根目錄，
-以確保與上游的差異（diff）仍然易讀。
+這樣跟上游比對 diff 時才看得清楚。
 
 - 建置環境：`esp32-c3-pro-mini`（`espressif32` / `esp32-c3-devkitm-1`，
   4 MB flash）。
 - **需要 C++17**（`build_unflags = -std=gnu++11`，`-std=gnu++17`）：`radio.h`
   在類別內宣告了 `static constexpr byte preamble[8]`，卻沒有類別外的定義。
   這之所以能連結成功，是因為 C++17 讓 static constexpr 成員隱含 inline；
-  PlatformIO 的 `espressif32` 平台預設卻是 `gnu++11`，在該標準下這屬於一次
+  PlatformIO 的 `espressif32` 平台搭配 2.x Arduino core 時，預設卻是 `gnu++11`，在該標準下這屬於一次
   沒有定義的 ODR-use，連結時會出現 `undefined reference to
-  Radio::preamble`。上游之所以從未遇到這個問題，是因為 Arduino IDE 使用的
+  Radio::preamble`。上游之所以沒遇過這個問題，是因為 Arduino IDE 使用的
   arduino-esp32 3.x 是以 `gnu++2a` 編譯的。
 - `-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1`：C3 沒有 USB-UART 橋接
   晶片，`Serial` 是走內建的 USB Serial/JTAG。若沒有這兩個定義，

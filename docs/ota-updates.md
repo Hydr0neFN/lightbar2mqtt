@@ -4,7 +4,9 @@
 
 Defining `OTA_PASSWORD` in `config.h` enables [ArduinoOTA](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/ota_web_update.html);
 leaving it undefined compiles no OTA code in at all — this is opt-in, not a
-default. `OTA_PORT` defaults to `3232`.
+default. The one exception is `config-example-c3.h`, which defines
+`OTA_PASSWORD "CHANGE_ME"`: change it, or delete the line, before you flash.
+`OTA_PORT` defaults to `3232`.
 
 **Security note, not a formality:** this firmware compiles the WiFi PSK and
 the MQTT password directly into the image. That is *also* why `dist/` — where

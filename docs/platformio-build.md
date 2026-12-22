@@ -12,7 +12,7 @@ in the repository root so diffs against upstream stay readable.
   `radio.h` declares `static constexpr byte preamble[8]` in-class with no
   out-of-line definition. That only links because C++17 makes static
   constexpr members implicitly inline; PlatformIO's `espressif32` platform
-  otherwise defaults to `gnu++11`, where it's an ODR-use with no definition —
+  with the 2.x Arduino core otherwise defaults to `gnu++11`, where it's an ODR-use with no definition —
   `undefined reference to Radio::preamble` at link time. Upstream never hits
   this because the Arduino IDE's arduino-esp32 3.x compiles at `gnu++2a`.
 - `-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1`: the C3 has no USB-UART
