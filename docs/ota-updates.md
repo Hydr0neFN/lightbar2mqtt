@@ -2,7 +2,7 @@
 
 # OTA updates *(fork addition)*
 
-Defining `OTA_PASSWORD` in `config.h` enables [ArduinoOTA](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/ota_web_update.html);
+Defining `OTA_PASSWORD` in `config.h` enables [ArduinoOTA](https://github.com/espressif/arduino-esp32/tree/master/libraries/ArduinoOTA);
 leaving it undefined compiles no OTA code in at all — this is opt-in, not a
 default. The one exception is `config-example-c3.h`, which defines
 `OTA_PASSWORD "CHANGE_ME"`: change it, or delete the line, before you flash.

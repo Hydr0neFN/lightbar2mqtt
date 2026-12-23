@@ -3,7 +3,7 @@
 # OTA 更新 *（分支新增）*
 
 在 `config.h` 中定義 `OTA_PASSWORD` 即可啟用
-[ArduinoOTA](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/ota_web_update.html)；
+[ArduinoOTA](https://github.com/espressif/arduino-esp32/tree/master/libraries/ArduinoOTA)；
 不定義的話，OTA 相關程式碼完全不會被編譯進去——這是選用（opt-in）功能，預設
 不啟用。例外是 `config-example-c3.h`，裡面定義了 `OTA_PASSWORD "CHANGE_ME"`：
 燒錄前請換掉密碼，或刪掉那一行。`OTA_PORT` 預設為 `3232`。
