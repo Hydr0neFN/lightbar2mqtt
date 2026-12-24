@@ -45,7 +45,7 @@ sequenceDiagram
 
 ## 另外兩個毛病
 
-**Wi-Fi 一直斷。** ping 在 4 到 157 ms 之間跳，一天要重連 broker 好幾百次。原因是 ESP32 預設開著 modem sleep，兩個 beacon 之間會把無線電停掉。這片板子是插電的，所以直接關掉省電；MQTT keepalive 從 15 秒改成 60 秒；Home Assistant 的探索訊息有 650 到 900 bytes，塞不進 256 bytes 的發布緩衝區，原本會無聲無息地丟掉，現在改用串流方式送。
+**Wi-Fi 一直斷。** ping 在 4 到 157 ms 之間跳，一天要重連 broker 好幾百次。原因是 ESP32 預設開著 modem sleep，在兩個 beacon 之間的空檔會把無線功能關掉。這片板子是插電的，所以直接關掉省電；MQTT keepalive 從 15 秒改成 60 秒。
 
 **移除遙控器監聽器時根本沒在比對。** 比的是 `nullptr == nullptr`，所以永遠移掉第一個。兩件事的細節在 [docs/fixes.zh-TW.md](docs/fixes.zh-TW.md)。
 

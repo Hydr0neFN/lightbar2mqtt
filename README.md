@@ -45,7 +45,7 @@ sequenceDiagram
 
 ## Two more faults
 
-**The Wi-Fi link kept dropping.** Ping swung between 4 ms and 157 ms and the board reconnected to the broker several hundred times a day. The ESP32 default, modem sleep, parks the radio between beacons. This board runs from a cable, so sleep is now off; the MQTT keepalive is 60 s instead of 15 s, and Home Assistant discovery messages are streamed, because at 650 to 900 bytes they did not fit the 256-byte publish buffer and were dropped silently.
+**The Wi-Fi link kept dropping.** Ping swung between 4 ms and 157 ms and the board reconnected to the broker several hundred times a day. The ESP32 default, modem sleep, parks the radio between beacons. This board runs from a cable, so sleep is now off and the MQTT keepalive is 60 s instead of 15 s.
 
 **Removing a remote listener never compared anything.** The comparison was `nullptr == nullptr`, so it always removed the first one. More on both in [docs/fixes.md](docs/fixes.md).
 
