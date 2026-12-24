@@ -7,13 +7,12 @@
 
 ## WiFi 與 MQTT 穩定性
 
-這些問題是在讓其中一片板子以市電供電、在訊號不穩的 WiFi 環境下連續運作數週
-（而非只跑過一次開發週期）後才發現並修正的：
+下面這些問題，都是在一片接電腦 USB 供電、WiFi 訊號很好（-39 dBm）的板子上抓到並修掉的：
 
 - **`WiFi.setSleep(false)`**——modem sleep（ESP32 預設行為）會在 DTIM
   beacon 之間讓無線電暫停運作，所以 ping 延遲才會在 4 毫秒到 157
   毫秒之間大幅擺動，MQTT 心跳（keepalive）與 TCP ACK 也才會常常掉，掉到
-  每天要重新連線好幾百次。這片板子是以市電供電，睡眠模式省下的
+  每天要重新連線好幾百次。這片板子是插著線供電的，睡眠模式省下的
   約 20 mA 完全划不來這樣的代價。搭配 `WiFi.setAutoReconnect(true)` 一起使用。
 - **MQTT 心跳時間放寬至 60 秒**，socket timeout 設為 10 秒
   （`mqtt.cpp`）——PubSubClient 預設的 15 秒心跳，大多數 broker 會以 1.5 倍

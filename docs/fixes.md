@@ -7,13 +7,13 @@ dropping, and a listener removal in `remote.cpp` that never compared anything.
 
 ## WiFi and MQTT reliability
 
-Found and fixed running one of these boards mains-powered on a marginal WiFi
-link for weeks, rather than a dev cycle:
+Found and fixed on a board with a strong WiFi signal (-39 dBm), powered from
+a PC USB port:
 
 - **`WiFi.setSleep(false)`** — modem sleep (the ESP32 default) parks the radio
   between DTIM beacons, which is why ping latency swung between 4 ms and
   157 ms and why MQTT keepalives and TCP ACKs went missing often enough to
-  cause several hundred reconnects a day. The board is mains powered, so the
+  cause several hundred reconnects a day. The board is powered over a cable, so the
   ~20 mA saved by sleeping bought nothing against that cost. Paired with
   `WiFi.setAutoReconnect(true)`.
 - **MQTT keepalive widened to 60 s**, socket timeout set to 10 s
